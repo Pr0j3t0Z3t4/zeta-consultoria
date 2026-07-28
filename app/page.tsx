@@ -1,5 +1,5 @@
-const whatsappUrl =
-  "https://wa.me/WHATSAPP_NUMBER?text=Ol%C3%A1%2C%20gostaria%20de%20falar%20com%20a%20Zeta%20Consultoria.";
+import { SiteFooter, SiteHeader } from "../components/SiteChrome";
+import { UNITED_CLASS_URL, WHATSAPP_URL } from "../lib/site";
 
 const ArrowIcon = () => (
   <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18">
@@ -16,18 +16,7 @@ const CheckIcon = () => (
 export default function Home() {
   return (
     <>
-      <header className="site-header">
-        <a className="brand" href="#inicio" aria-label="Zeta Consultoria — início">
-          <span className="brand-mark" aria-hidden="true">Z</span>
-          <span>Zeta <b>Consultoria</b></span>
-        </a>
-        <nav aria-label="Navegação principal">
-          <a href="#sobre">Sobre</a>
-          <a href="#solucoes">Soluções</a>
-          <a href="#parceria">Parceria</a>
-          <a className="nav-cta" href={whatsappUrl}>Fale conosco</a>
-        </nav>
-      </header>
+      <SiteHeader />
 
       <main>
         <section className="hero" id="inicio">
@@ -39,7 +28,7 @@ export default function Home() {
               para apoiar empresas e seus colaboradores.
             </p>
             <div className="button-row">
-              <a className="button button-primary" href={whatsappUrl}>
+              <a className="button button-primary" href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer">
                 Falar com a Zeta <ArrowIcon />
               </a>
               <a className="button button-secondary" href="#solucoes">
@@ -92,7 +81,9 @@ export default function Home() {
                 <span>{number}</span>
                 <h3>{title}</h3>
                 <p>{text}</p>
-                <a href={whatsappUrl}>Conversar sobre esta solução <ArrowIcon /></a>
+                <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer">
+                  Conversar sobre esta solução <ArrowIcon />
+                </a>
               </article>
             ))}
           </div>
@@ -130,10 +121,12 @@ export default function Home() {
                 elegibilidade, necessidades da empresa e regras das operadoras.
               </p>
               <div className="button-row">
-                <a className="button button-gold" href={whatsappUrl}>Falar com a Zeta <ArrowIcon /></a>
+                <a className="button button-gold" href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer">
+                  Falar com a Zeta <ArrowIcon />
+                </a>
                 <a
                   className="button button-outline"
-                  href="https://unitedclass.com.br/planos/planos-de-saude-rj"
+                  href={UNITED_CLASS_URL}
                   target="_blank"
                   rel="noopener noreferrer"
                 >
@@ -143,12 +136,10 @@ export default function Home() {
             </div>
 
             <div className="partnership-visual">
-              <div className="logo-row" aria-label="Empresas parceiras">
-                {/* Substituir este bloco pelo arquivo oficial em /images/logo-zeta.* quando disponível. */}
-                <div className="logo-placeholder"><b>Zeta</b><span>Consultoria</span></div>
+              <div className="partner-names" aria-label="Empresas parceiras">
+                <div className="partner-name">Zeta Consultoria</div>
                 <span className="plus" aria-hidden="true">+</span>
-                {/* Substituir este bloco pelo arquivo oficial em /images/logo-united-class.* quando disponível. */}
-                <div className="logo-placeholder united"><b>United</b><span>Class</span></div>
+                <div className="partner-name">United Class</div>
               </div>
               <div className="flow" aria-label="Fluxo da parceria: Empresa, Zeta Consultoria, United Class e Soluções e operadoras">
                 {["Empresa", "Zeta Consultoria", "United Class", "Soluções e operadoras"].map((item, index) => (
@@ -187,25 +178,14 @@ export default function Home() {
           </div>
           <div>
             <p>Conte um pouco sobre o que sua empresa precisa. A Zeta ajuda a organizar o próximo passo.</p>
-            <a className="button button-primary" href={whatsappUrl}>Iniciar conversa <ArrowIcon /></a>
+            <a className="button button-primary" href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer">
+              Iniciar conversa <ArrowIcon />
+            </a>
           </div>
         </section>
       </main>
 
-      <footer>
-        <div className="brand footer-brand">
-          <span className="brand-mark" aria-hidden="true">Z</span>
-          <span>Zeta <b>Consultoria</b></span>
-        </div>
-        <p>Consultoria B2B e soluções corporativas.</p>
-        <div className="footer-links">
-          <a href="#inicio">Início</a>
-          <a href="#sobre">Sobre</a>
-          <a href="#solucoes">Soluções</a>
-          <a href="#parceria">Parceria</a>
-        </div>
-        <p className="copyright">© {new Date().getFullYear()} Zeta Consultoria. Todos os direitos reservados.</p>
-      </footer>
+      <SiteFooter />
     </>
   );
 }

@@ -1,0 +1,4 @@
+User-Agent: *
+Allow: /
+
+Sitemap: https://pr0j3t0z3t4.github.io/zeta-consultoria/sitemap.xml
