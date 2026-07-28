@@ -1,6 +1,8 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  output: "export",
+  distDir: "dist",
   outputFileTracingRoot: process.cwd(),
   eslint: {
     // O repositório pai possui uma configuração ESLint voltada à API.
